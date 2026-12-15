@@ -8,7 +8,7 @@
 //   src — путь к аудио (файл в папке audio/)
 //   h   — число 0–360, цвет-заглушка, пока обложка не загружена
 const REAL=[
-  {t:"mini coup",a:"KUDOKUSHI",g:"Hip-Hop",p:100000,l:37600,h:210,
+  {t:"mini coup",a:"KUDOKUSHI",g:"Хип-хоп",p:100000,l:37600,h:210,
    img:"covers/track1.png",src:"audio/track1.mp3"},
 ];
 const TR=[...REAL];
