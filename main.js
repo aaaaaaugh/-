@@ -10,6 +10,12 @@
 const REAL=[
   {t:"mini coup",a:"KUDOKUSHI",g:"Хип-хоп",p:100000,l:37600,h:210,
    img:"covers/track1.png",src:"audio/track1.mp3"},
+  
+  {t:"CubeCombo",a:"CODE10",g:"Lo-Fi",p:400000,l:95940,h:210,
+   img:"covers/track2.png",src:"audio/track2.mp3"},
+
+  {t:"mini coup",a:"KUDOKUSHI",g:"Хип-хоп",p:100000,l:37600,h:210,
+   img:"covers/track1.png",src:"audio/track1.mp3"},
 ];
 const TR=[...REAL];
 const fmtN=n=>n>=1000?(n/1000).toFixed(1).replace('.0','')+' тыс.':n;
