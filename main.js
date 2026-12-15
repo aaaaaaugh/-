@@ -9,7 +9,7 @@
 //   h   — число 0–360, цвет-заглушка, пока обложка не загружена
 const REAL=[
   {t:"mini coup",a:"KUDOKUSHI",g:"Hip-Hop",p:100000,l:37600,h:210,
-   img:"covers/track1.jpg",src:"audio/track1.mp3"},
+   img:"covers/track1.png",src:"audio/track1.mp3"},
 ];
 const TR=[...REAL];
 const fmtN=n=>n>=1000?(n/1000).toFixed(1).replace('.0','')+' тыс.':n;
