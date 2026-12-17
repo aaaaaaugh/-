@@ -62,3 +62,25 @@ const tb=document.getElementById('theme');
 const setTheme=t=>{document.documentElement.setAttribute('data-bs-theme',t);try{localStorage.setItem('theme',t)}catch(e){}tb.innerHTML=`<i class="bi ${t=='dark'?'bi-sun-fill':'bi-moon-stars-fill'}"></i>`;tb.title=t=='dark'?'Светлая тема':'Тёмная тема'};
 tb.onclick=()=>setTheme(document.documentElement.getAttribute('data-bs-theme')=='dark'?'light':'dark');
 setTheme(document.documentElement.getAttribute('data-bs-theme')||'dark');
+
+// ===== Продолжение трека при переходе между страницами =====
+const SW_KEY='sw_player';
+
+setInterval(()=>{
+  if(cur<0||au.readyState===0)return;
+  try{sessionStorage.setItem(SW_KEY,JSON.stringify({i:cur,t:au.currentTime,on:on}))}catch(e){}
+},300);
+
+(function restorePlayer(){
+  let s;try{s=JSON.parse(sessionStorage.getItem(SW_KEY))}catch(e){}
+  if(!s||!TR[s.i]||!TR[s.i].src)return;
+  const t=TR[s.i];
+  cur=s.i;
+  pt.textContent=t.t;pa.textContent=t.a;pcv.style.background=cov(t);
+  au.src=t.src;
+  au.addEventListener('loadedmetadata',()=>{
+    au.currentTime=s.t;
+    if(s.on)au.play().catch(()=>{});
+  },{once:true});
+  sync();
+})();
