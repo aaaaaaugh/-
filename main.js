@@ -15,30 +15,49 @@ const REAL=[
 const DEMO=[["Neon Rain","Kira Volt","Synthwave",340,12],["Полночь","Лёд и Пламя","Хип-хоп",280,9],["Deep Blue","Oceanic","House",510,21],["Остаться","Мира","Поп",720,34],["Last Train","Dusty Roads","Рок",190,7],["Lo-Fi Sunday","Cozy Beats","Lo-Fi",860,41],["Gravity","Nova Kane","Электроника",430,18],["Дым","Тень","Хип-хоп",260,11],["Sunset Drive","Kira Volt","Synthwave",390,16],["Ритм города","DJ Север","House",610,27],["Paper Moon","Cozy Beats","Lo-Fi",470,19],["Пульс","Нова","Электроника",330,13]].map((x,i)=>({t:x[0],a:x[1],g:x[2],p:x[3]*1000,l:x[4]*1000,h:(i*47+10)%360}));
 const TR=[...REAL,...DEMO];
 // Исполнители
+// ============ ИСПОЛНИТЕЛИ ============
+
 const ARTISTS = {
   "kira-volt": {
     id: "kira-volt",
     name: "Kira Volt",
     bio: "Электронная музыка и атмосферные биты.",
-    avatar: "",
+    avatar: ""
   },
 
   "cozy-beats": {
     id: "cozy-beats",
     name: "Cozy Beats",
     bio: "Музыка для отдыха, работы и спокойных вечеров.",
-    avatar: "",
+    avatar: ""
   },
 
   "neon-dream": {
     id: "neon-dream",
     name: "Neon Dream",
     bio: "Современное звучание и ночная атмосфера.",
-    avatar: "",
-  },
+    avatar: ""
+  }
 };
 
-// Получение ID исполнителя по имени
+// Создаём профили для остальных исполнителей автоматически
+TR.forEach(t => {
+  const name = String(t.a).trim();
+  const id = name.toLowerCase()
+    .replace(/ё/g, "е")
+    .replace(/[^a-zа-я0-9]+/gi, "-")
+    .replace(/^-|-$/g, "");
+
+  if (!Object.values(ARTISTS).some(a => a.name.toLowerCase() === name.toLowerCase())) {
+    ARTISTS[id] = {
+      id,
+      name,
+      bio: "Профиль исполнителя SoundWave.",
+      avatar: ""
+    };
+  }
+});
+
 function getArtistId(name) {
   const artist = Object.values(ARTISTS).find(
     a => a.name.toLowerCase() === String(name).toLowerCase()
@@ -47,12 +66,47 @@ function getArtistId(name) {
   return artist ? artist.id : null;
 }
 
-// Получение треков исполнителя
 function getArtistTracks(artistId) {
   const artist = ARTISTS[artistId];
   if (!artist) return [];
 
-  return TR.filter(t => t.artistId === artistId || t.a === artist.name);
+  return TR.map((t, i) => ({ ...t, index: i }))
+    .filter(t => t.a === artist.name)
+    .sort((a, b) => b.p - a.p);
+}
+
+// Подписки
+let subscriptions = [];
+
+try {
+  subscriptions = JSON.parse(
+    localStorage.getItem("sw_subscriptions")
+  );
+} catch (e) {}
+
+if (!Array.isArray(subscriptions)) subscriptions = [];
+
+function saveSubscriptions() {
+  try {
+    localStorage.setItem(
+      "sw_subscriptions",
+      JSON.stringify(subscriptions)
+    );
+  } catch (e) {}
+}
+
+function isSubscribed(id) {
+  return subscriptions.includes(id);
+}
+
+function toggleSubscription(id) {
+  if (isSubscribed(id)) {
+    subscriptions = subscriptions.filter(x => x !== id);
+  } else {
+    subscriptions.push(id);
+  }
+
+  saveSubscriptions();
 }
 
 // ===== ЛАЙКИ И ОЧЕРЕДЬ =====
