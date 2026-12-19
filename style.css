@@ -111,3 +111,15 @@ h1,h2,h3,h4,.navbar-brand{letter-spacing:-.03em}
 @keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+/* меню профиля */
+.dropdown-menu{--bs-dropdown-bg:var(--bs-tertiary-bg);--bs-dropdown-border-color:var(--bs-border-color);--bs-dropdown-link-active-bg:var(--bs-primary);--bs-dropdown-link-active-color:#fff;min-width:13rem}
+
+/* страница «Подписки» */
+.sub{transition:.25s}
+.sub:hover{--bs-card-border-color:var(--bs-primary)}
+.sub-act{transform:translateY(100%);transition:transform .2s}
+.sub:hover .sub-act,.sub:focus-within .sub-act{transform:none}
+@media(hover:none){.sub-act{transform:none}}
+.sub-out{opacity:0;transform:scale(.9)}
