@@ -8,7 +8,7 @@
 //   src — путь к аудио (файл в папке audio/)
 //   h   — число 0–360, цвет-заглушка, пока обложка не загружена
 const REAL=[
-  {t:"Holy grail cavalli",a:"ARLEKIN 40000, DATA 404",g:"Trap, Хип-хоп",p:14,l:78,h:210,
+  {t:"Holy grail cavalli",a:"ARLEKIN 40000",g:"Trap, Хип-хоп",p:14,l:78,h:210,
    img:"covers/track1.png",src:"audio/track1.mp3"},
 ];
 // Старые демо-треки без аудио. Когда загрузите все свои — удалите этот блок и строку ...DEMO ниже.
@@ -36,7 +36,7 @@ const ARTISTS = {
     location: "Москва, Россия",
     badge: "ARTIST PRO",
     bio: "ARLEKIN MUSIC",
-    avatar: "artists_pfp/artist1.jpg",
+    avatar: "artists_pfp/artist1.png",
     banner: "artists_pfp/banner1.jpg",
     followers: 39700,
     following: 2
