@@ -30,6 +30,18 @@ const TR=[...REAL,...DEMO];
 //
 // Лайки и прослушивания у каждого трека задаются в самих треках: поля l (лайки) и p (прослушивания).
 const ARTISTS = {
+    "ARLEKIN 40000": {
+    id: "ARLEKIN 40000",
+    name: "ARLEKIN 40000",
+    location: "Москва, Россия",
+    badge: "ARTIST PRO",
+    bio: "ARLEKIN MUSIC",
+    avatar: "artists_pfp/artist1.jpg",
+    banner: "artists_pfp/banner1.jpg",
+    followers: 39700,
+    following: 2
+  },
+  
   "kira-volt": {
     id: "kira-volt",
     name: "Kira Volt",
