@@ -112,6 +112,14 @@ try {
 
 if (!Array.isArray(subscriptions)) subscriptions = [];
 
+// счётчик подписок в меню профиля
+function syncSubs() {
+  document.querySelectorAll('.scnt').forEach(b => {
+    b.textContent = subscriptions.length;
+    b.classList.toggle('d-none', !subscriptions.length);
+  });
+}
+
 function saveSubscriptions() {
   try {
     localStorage.setItem(
@@ -133,6 +141,7 @@ function toggleSubscription(id) {
   }
 
   saveSubscriptions();
+  syncSubs();
 }
 
 // ===== ЛАЙКИ И ОЧЕРЕДЬ =====
@@ -157,11 +166,13 @@ const card=(t,i)=>`<div class="col-6 col-md-4 col-lg-3"><div class="card track h
   ${aLink(t.a)}
 </div><div class="wave d-flex align-items-center gap-1 my-3">${wv()}</div><div class="small text-body-secondary d-flex justify-content-between"><span><i class="bi bi-play"></i> ${fmtN(t.p)}</span><button type="button" class="btn btn-link like like-txt small" aria-label="В избранное"><i class="bi bi-heart"></i> <span class="lc">${fmtN(t.l)}</span></button></div></div></div></div>`;
 const page=location.pathname.split('/').pop()||'index.html';
-const links=[["index.html","Главная"],["catalog.html","Каталог"],["favorites.html","Избранное"],["about.html","О нас"],["contacts.html","Контакты"]];
+const links=[["index.html","Главная"],["catalog.html","Каталог"],["about.html","О нас"],["contacts.html","Контакты"]];
+const flinks=[...links.slice(0,2),["favorites.html","Избранное"],["subscriptions.html","Подписки"],...links.slice(2)];
 const soc=`<div class="d-flex gap-2"><a href="#" class="btn btn-outline-secondary btn-circle rounded-circle" aria-label="Telegram"><i class="bi bi-telegram"></i></a><a href="#" class="btn btn-outline-secondary btn-circle rounded-circle fw-bold" aria-label="ВКонтакте">VK</a><a href="#" class="btn btn-outline-secondary btn-circle rounded-circle" aria-label="YouTube"><i class="bi bi-youtube"></i></a><a href="#" class="btn btn-outline-secondary btn-circle rounded-circle" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a></div>`;
 const lk='link-body-emphasis link-opacity-75 link-opacity-100-hover link-underline-opacity-0';
-document.getElementById('site-header').innerHTML=`<nav class="navbar navbar-expand-lg fixed-top bg-body bg-opacity-75 border-bottom"><div class="container"><a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html"><i class="bi bi-soundwave text-primary fs-3"></i>SoundWave</a><div class="d-flex align-items-center gap-2 order-lg-3 ms-auto ms-lg-3"><button id="theme" class="btn btn-outline-secondary btn-circle rounded-circle" type="button" aria-label="Сменить тему"><i class="bi bi-sun-fill"></i></button><button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nv" aria-label="Меню"><span class="navbar-toggler-icon"></span></button></div><div class="collapse navbar-collapse order-lg-2" id="nv"><ul class="navbar-nav mx-auto">${links.map(l=>`<li class="nav-item"><a class="nav-link ${page==l[0]?'active fw-semibold':''}" href="${l[0]}">${l[1]}${l[0]=='favorites.html'?' <span class="badge rounded-pill text-bg-primary fcnt d-none"></span>':''}</a></li>`).join('')}</ul><div class="d-flex gap-2"><a href="contacts.html" class="btn btn-outline-secondary btn-sm px-3">Войти</a><a href="contacts.html" class="btn btn-primary btn-sm px-3"><i class="bi bi-upload"></i> Загрузить трек</a></div></div></div></nav>`;
-document.getElementById('site-footer').innerHTML=`<footer class="border-top mt-5 pt-5 pb-4 text-body-secondary"><div class="container"><div class="row g-4"><div class="col-lg-5"><a class="d-inline-flex align-items-center gap-2 fw-bold fs-5 text-decoration-none text-body-emphasis mb-3" href="index.html"><i class="bi bi-soundwave text-primary fs-3"></i>SoundWave</a><p class="col-lg-8 px-0">Платформа, где музыку создают, находят и слушают без рекламы между треками.</p>${soc}</div><div class="col-6 col-lg-3"><h6 class="mb-3 text-body-emphasis">Навигация</h6><ul class="list-unstyled mb-0">${links.map(l=>`<li class="mb-2"><a class="${lk}" href="${l[0]}">${l[1]}</a></li>`).join('')}</ul></div><div class="col-6 col-lg-4"><h6 class="mb-3 text-body-emphasis">Жанры</h6><ul class="list-unstyled mb-0">${['Lo-Fi','House','Хип-хоп','Synthwave'].map(g=>`<li class="mb-2"><a class="${lk}" href="catalog.html?q=${g}">${g}</a></li>`).join('')}</ul></div></div><hr class="my-4"><div class="small">© 2026 SoundWave. Все права защищены.</div></div></footer>`;
+document.getElementById('site-header').innerHTML=`<nav class="navbar navbar-expand-lg fixed-top bg-body bg-opacity-75 border-bottom"><div class="container"><a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html"><i class="bi bi-soundwave text-primary fs-3"></i>SoundWave</a><div class="d-flex align-items-center gap-2 order-lg-3 ms-auto ms-lg-3"><button id="theme" class="btn btn-outline-secondary btn-circle rounded-circle" type="button" aria-label="Сменить тему"><i class="bi bi-sun-fill"></i></button><div class="dropdown"><button class="btn btn-outline-secondary btn-circle rounded-circle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Меню профиля"><i class="bi bi-person-fill"></i></button><ul class="dropdown-menu dropdown-menu-end shadow"><li><span class="dropdown-item disabled d-flex align-items-center gap-2"><i class="bi bi-person"></i> Профиль <span class="badge text-bg-secondary fw-normal ms-auto">скоро</span></span></li><li><a class="dropdown-item d-flex align-items-center gap-2 ${page=='favorites.html'?'active':''}" href="favorites.html"><i class="bi bi-heart"></i> Избранное <span class="badge rounded-pill text-bg-primary ms-auto fcnt d-none"></span></a></li><li><a class="dropdown-item d-flex align-items-center gap-2 ${page=='subscriptions.html'?'active':''}" href="subscriptions.html"><i class="bi bi-people"></i> Подписки <span class="badge rounded-pill text-bg-primary ms-auto scnt d-none"></span></a></li></ul></div><button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nv" aria-label="Меню"><span class="navbar-toggler-icon"></span></button></div><div class="collapse navbar-collapse order-lg-2" id="nv"><ul class="navbar-nav mx-auto">${links.map(l=>`<li class="nav-item"><a class="nav-link ${page==l[0]?'active fw-semibold':''}" href="${l[0]}">${l[1]}</a></li>`).join('')}</ul><div class="d-flex gap-2"><a href="contacts.html" class="btn btn-primary btn-sm px-3"><i class="bi bi-upload"></i> Загрузить трек</a></div></div></div></nav>`;
+syncSubs();
+document.getElementById('site-footer').innerHTML=`<footer class="border-top mt-5 pt-5 pb-4 text-body-secondary"><div class="container"><div class="row g-4"><div class="col-lg-5"><a class="d-inline-flex align-items-center gap-2 fw-bold fs-5 text-decoration-none text-body-emphasis mb-3" href="index.html"><i class="bi bi-soundwave text-primary fs-3"></i>SoundWave</a><p class="col-lg-8 px-0">Платформа, где музыку создают, находят и слушают без рекламы между треками.</p>${soc}</div><div class="col-6 col-lg-3"><h6 class="mb-3 text-body-emphasis">Навигация</h6><ul class="list-unstyled mb-0">${flinks.map(l=>`<li class="mb-2"><a class="${lk}" href="${l[0]}">${l[1]}</a></li>`).join('')}</ul></div><div class="col-6 col-lg-4"><h6 class="mb-3 text-body-emphasis">Жанры</h6><ul class="list-unstyled mb-0">${['Lo-Fi','House','Хип-хоп','Synthwave'].map(g=>`<li class="mb-2"><a class="${lk}" href="catalog.html?q=${g}">${g}</a></li>`).join('')}</ul></div></div><hr class="my-4"><div class="small">© 2026 SoundWave. Все права защищены.</div></div></footer>`;
 document.getElementById('player').innerHTML=`<div class="container d-flex align-items-center gap-2 gap-md-3"><div class="rounded-2 border flex-shrink-0" id="pcv" style="width:48px;height:48px"></div><div class="overflow-hidden ptitle"><div class="fw-semibold text-truncate" id="pt">Выберите трек</div><div class="small text-body-secondary text-truncate" id="pa">SoundWave</div></div><button id="plike" class="btn btn-link like-txt fs-5 lh-1 flex-shrink-0" type="button" aria-label="В избранное" disabled><i class="bi bi-heart"></i></button><div class="d-flex align-items-center gap-1 gap-md-2 flex-shrink-0"><button id="pshuf" class="btn btn-link like-txt fs-5 lh-1 d-none d-sm-inline-flex" type="button" aria-label="Перемешать"><i class="bi bi-shuffle"></i></button><button id="pprev" class="btn btn-link link-body-emphasis p-0 border-0 fs-3 lh-1 d-none d-sm-inline-flex" type="button" aria-label="Предыдущий"><i class="bi bi-skip-start-fill"></i></button><button id="pbtn" class="btn btn-primary btn-circle rounded-circle fs-4" aria-label="Играть/пауза"><i class="bi bi-play-fill"></i></button><button id="pnext" class="btn btn-link link-body-emphasis p-0 border-0 fs-3 lh-1" type="button" aria-label="Следующий"><i class="bi bi-skip-end-fill"></i></button></div><div class="progress flex-grow-1" role="progressbar" style="height:6px;cursor:pointer"><div class="progress-bar" id="pb"></div></div><span class="small text-body-secondary d-none d-md-inline" id="ptm">0:00</span></div>`;
 const au=new Audio();au.preload='metadata';
 let cur=-1,on=false;
@@ -257,6 +268,30 @@ if(ap){
     fb.onclick=()=>{toggleSubscription(id);drawFollow()};drawFollow();
     sync();
   }
+}
+// ===== Страница «Подписки» =====
+let drawSubs=null;
+const sg=document.getElementById('subgrid');
+if(sg){
+  const word=n=>{if(n>=1000)return'подписчиков';const m=n%100,d=n%10;return m>10&&m<15?'подписчиков':d==1?'подписчик':d>1&&d<5?'подписчика':'подписчиков'};
+  const cnt=n=>{const m=n%100,d=n%10;return n+' '+(m>10&&m<15?'исполнителей':d==1?'исполнитель':d>1&&d<5?'исполнителя':'исполнителей')};
+  const hue=n=>[...n].reduce((h,c)=>(h*31+c.charCodeAt(0))%360,7);
+  const scard=A=>{const h=hue(A.name);return `<div class="col-6 col-md-4 col-lg-3 col-xl-2" data-sid="${A.id}"><div class="card sub bg-body-tertiary text-center h-100 overflow-hidden"><a href="artist.html?id=${encodeURIComponent(A.id)}" class="card-body pt-4 pb-5 text-decoration-none text-body"><div class="position-relative rounded-circle overflow-hidden mx-auto mb-3 d-flex align-items-center justify-content-center text-white fw-bold fs-1" style="width:112px;height:112px;background:linear-gradient(135deg,hsl(${h} 32% 30%),hsl(${(h+30)%360} 28% 12%))">${A.name.trim().charAt(0).toUpperCase()}${A.avatar?`<img src="${A.avatar}" alt="" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover" onerror="this.remove()">`:''}</div><div class="fw-semibold text-truncate">${A.name}</div><div class="small text-body-secondary">${fmtN(A.followers+1)} ${word(A.followers+1)}</div></a><div class="sub-act position-absolute bottom-0 start-0 w-100 p-2 bg-body-tertiary"><button type="button" class="btn btn-outline-secondary btn-sm w-100 unsub"><i class="bi bi-check-lg"></i> Вы подписаны</button></div></div></div>`};
+  drawSubs=()=>{
+    const list=subscriptions.slice().reverse().map(id=>ARTISTS[id]).filter(Boolean); // новые подписки сверху
+    sg.innerHTML=list.map(scard).join('');
+    document.getElementById('scount').textContent=list.length?cnt(list.length):'Пока пусто';
+    document.getElementById('sempty').classList.toggle('d-none',!!list.length);
+  };
+  sg.onclick=e=>{
+    if(!e.target.closest('.unsub'))return;
+    const col=e.target.closest('[data-sid]'),card=col.firstElementChild;
+    if(card.classList.contains('sub-out'))return;
+    card.classList.add('sub-out');                       // карточка плавно исчезает
+    setTimeout(()=>{toggleSubscription(col.dataset.sid);drawSubs()},250);
+  };
+  addEventListener('storage',e=>{if(e.key==='sw_subscriptions'){try{subscriptions=JSON.parse(e.newValue)||[]}catch(_){subscriptions=[]}syncSubs();drawSubs()}});
+  drawSubs();
 }
 const bw=document.getElementById('bigwave');if(bw)bw.innerHTML=Array.from({length:44},(_,i)=>`<i class="flex-fill rounded-1 bg-primary bg-opacity-75" style="animation-delay:${(i*.11)%1.4}s;height:${30+Math.abs(Math.sin(i*.5))*70}%"></i>`).join('');
 const f=document.getElementById('cform');if(f)f.onsubmit=e=>{e.preventDefault();if(!f.checkValidity()){f.classList.add('was-validated');return}f.reset();f.classList.remove('was-validated');document.getElementById('ok').classList.remove('d-none')};
