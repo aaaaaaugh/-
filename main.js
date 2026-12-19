@@ -37,7 +37,7 @@ const ARTISTS = {
     badge: "ARTIST PRO",
     bio: "ARLEKIN MUSIC",
     avatar: "artists_pfp/artist1.png",
-    banner: "artists_pfp/banner1.jpg",
+    banner: "artists_pfp/banner1.png",
     followers: 39700,
     following: 2
   },
