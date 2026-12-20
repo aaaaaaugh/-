@@ -8,8 +8,8 @@
 //   src — путь к аудио (файл в папке audio/)
 //   h   — число 0–360, цвет-заглушка, пока обложка не загружена
 const REAL=[
-  {t:"Holy grail cavalli",a:"ARLEKIN 40000",g:"Trap, Хип-хоп",p:14,l:78,h:210,
-   img:"covers/track1.png",src:"audio/track1.mp3"},
+  {t:"Название вашего трека",a:"Имя артиста",g:"Электроника",p:0,l:0,h:210,
+   img:"covers/track1.jpg",src:"audio/track1.mp3"},
 ];
 // Старые демо-треки без аудио. Когда загрузите все свои — удалите этот блок и строку ...DEMO ниже.
 const DEMO=[["Neon Rain","Kira Volt","Synthwave",340,12],["Полночь","Лёд и Пламя","Хип-хоп",280,9],["Deep Blue","Oceanic","House",510,21],["Остаться","Мира","Поп",720,34],["Last Train","Dusty Roads","Рок",190,7],["Lo-Fi Sunday","Cozy Beats","Lo-Fi",860,41],["Gravity","Nova Kane","Электроника",430,18],["Дым","Тень","Хип-хоп",260,11],["Sunset Drive","Kira Volt","Synthwave",390,16],["Ритм города","DJ Север","House",610,27],["Paper Moon","Cozy Beats","Lo-Fi",470,19],["Пульс","Нова","Электроника",330,13]].map((x,i)=>({t:x[0],a:x[1],g:x[2],p:x[3]*1000,l:x[4]*1000,h:(i*47+10)%360}));
@@ -30,18 +30,6 @@ const TR=[...REAL,...DEMO];
 //
 // Лайки и прослушивания у каждого трека задаются в самих треках: поля l (лайки) и p (прослушивания).
 const ARTISTS = {
-    "ARLEKIN 40000": {
-    id: "ARLEKIN 40000",
-    name: "ARLEKIN 40000",
-    location: "Москва, Россия",
-    badge: "ARTIST PRO",
-    bio: "ARLEKIN MUSIC",
-    avatar: "artists_pfp/artist1.png",
-    banner: "artists_pfp/banner1.png",
-    followers: 39700,
-    following: 2
-  },
-  
   "kira-volt": {
     id: "kira-volt",
     name: "Kira Volt",
@@ -95,6 +83,26 @@ TR.forEach(t => {
     ARTISTS[id] = { ...ARTIST_DEFAULTS, id, name, bio: "Профиль исполнителя SoundWave." };
   }
 });
+
+// ============ ВАШ ПРОФИЛЬ ============
+// Страница profile.html (пункт «Профиль» в меню). Поля те же, что у исполнителя, заполняются вручную.
+//   name / location / badge / bio — имя, город, плашка, краткая информация
+//   avatar / banner — картинки в папке artists_pfp/ (нет файла — первая буква имени и цветной фон)
+//   followers — подписчики (число)
+//   following — подписки (число). null — сайт сам посчитает по тем, на кого вы подписаны
+//   tracks    — число треков. null — сайт сам посчитает по трекам, у которых исполнитель = name
+const PROFILE = {
+  ...ARTIST_DEFAULTS,
+  name: "Ваше имя",
+  location: "Москва, Россия",
+  badge: "",
+  bio: "Расскажите о себе. Этот текст меняется в main.js, в блоке PROFILE.",
+  avatar: "artists_pfp/me.jpg",
+  banner: "artists_pfp/me-banner.jpg",
+  followers: 0,
+  following: null,
+  tracks: null
+};
 
 function getArtistId(name) {
   const artist = Object.values(ARTISTS).find(
@@ -182,7 +190,7 @@ const links=[["index.html","Главная"],["catalog.html","Каталог"],[
 const flinks=[...links.slice(0,2),["favorites.html","Избранное"],["subscriptions.html","Подписки"],...links.slice(2)];
 const soc=`<div class="d-flex gap-2"><a href="#" class="btn btn-outline-secondary btn-circle rounded-circle" aria-label="Telegram"><i class="bi bi-telegram"></i></a><a href="#" class="btn btn-outline-secondary btn-circle rounded-circle fw-bold" aria-label="ВКонтакте">VK</a><a href="#" class="btn btn-outline-secondary btn-circle rounded-circle" aria-label="YouTube"><i class="bi bi-youtube"></i></a><a href="#" class="btn btn-outline-secondary btn-circle rounded-circle" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a></div>`;
 const lk='link-body-emphasis link-opacity-75 link-opacity-100-hover link-underline-opacity-0';
-document.getElementById('site-header').innerHTML=`<nav class="navbar navbar-expand-lg fixed-top bg-body bg-opacity-75 border-bottom"><div class="container"><a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html"><i class="bi bi-soundwave text-primary fs-3"></i>SoundWave</a><div class="d-flex align-items-center gap-2 order-lg-3 ms-auto ms-lg-3"><button id="theme" class="btn btn-outline-secondary btn-circle rounded-circle" type="button" aria-label="Сменить тему"><i class="bi bi-sun-fill"></i></button><div class="dropdown"><button class="btn btn-outline-secondary btn-circle rounded-circle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Меню профиля"><i class="bi bi-person-fill"></i></button><ul class="dropdown-menu dropdown-menu-end shadow"><li><span class="dropdown-item disabled d-flex align-items-center gap-2"><i class="bi bi-person"></i> Профиль <span class="badge text-bg-secondary fw-normal ms-auto">скоро</span></span></li><li><a class="dropdown-item d-flex align-items-center gap-2 ${page=='favorites.html'?'active':''}" href="favorites.html"><i class="bi bi-heart"></i> Избранное <span class="badge rounded-pill text-bg-primary ms-auto fcnt d-none"></span></a></li><li><a class="dropdown-item d-flex align-items-center gap-2 ${page=='subscriptions.html'?'active':''}" href="subscriptions.html"><i class="bi bi-people"></i> Подписки <span class="badge rounded-pill text-bg-primary ms-auto scnt d-none"></span></a></li></ul></div><button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nv" aria-label="Меню"><span class="navbar-toggler-icon"></span></button></div><div class="collapse navbar-collapse order-lg-2" id="nv"><ul class="navbar-nav mx-auto">${links.map(l=>`<li class="nav-item"><a class="nav-link ${page==l[0]?'active fw-semibold':''}" href="${l[0]}">${l[1]}</a></li>`).join('')}</ul><div class="d-flex gap-2"><a href="contacts.html" class="btn btn-primary btn-sm px-3"><i class="bi bi-upload"></i> Загрузить трек</a></div></div></div></nav>`;
+document.getElementById('site-header').innerHTML=`<nav class="navbar navbar-expand-lg fixed-top bg-body bg-opacity-75 border-bottom"><div class="container"><a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html"><i class="bi bi-soundwave text-primary fs-3"></i>SoundWave</a><div class="d-flex align-items-center gap-2 order-lg-3 ms-auto ms-lg-3"><button id="theme" class="btn btn-outline-secondary btn-circle rounded-circle" type="button" aria-label="Сменить тему"><i class="bi bi-sun-fill"></i></button><div class="dropdown"><button class="btn btn-outline-secondary btn-circle rounded-circle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Меню профиля"><i class="bi bi-person-fill"></i></button><ul class="dropdown-menu dropdown-menu-end shadow"><li><a class="dropdown-item d-flex align-items-center gap-2 ${page=='profile.html'?'active':''}" href="profile.html"><i class="bi bi-person"></i> Профиль</a></li><li><a class="dropdown-item d-flex align-items-center gap-2 ${page=='favorites.html'?'active':''}" href="favorites.html"><i class="bi bi-heart"></i> Избранное <span class="badge rounded-pill text-bg-primary ms-auto fcnt d-none"></span></a></li><li><a class="dropdown-item d-flex align-items-center gap-2 ${page=='subscriptions.html'?'active':''}" href="subscriptions.html"><i class="bi bi-people"></i> Подписки <span class="badge rounded-pill text-bg-primary ms-auto scnt d-none"></span></a></li></ul></div><button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nv" aria-label="Меню"><span class="navbar-toggler-icon"></span></button></div><div class="collapse navbar-collapse order-lg-2" id="nv"><ul class="navbar-nav mx-auto">${links.map(l=>`<li class="nav-item"><a class="nav-link ${page==l[0]?'active fw-semibold':''}" href="${l[0]}">${l[1]}</a></li>`).join('')}</ul><div class="d-flex gap-2"><a href="contacts.html" class="btn btn-primary btn-sm px-3"><i class="bi bi-upload"></i> Загрузить трек</a></div></div></div></nav>`;
 syncSubs();
 document.getElementById('site-footer').innerHTML=`<footer class="border-top mt-5 pt-5 pb-4 text-body-secondary"><div class="container"><div class="row g-4"><div class="col-lg-5"><a class="d-inline-flex align-items-center gap-2 fw-bold fs-5 text-decoration-none text-body-emphasis mb-3" href="index.html"><i class="bi bi-soundwave text-primary fs-3"></i>SoundWave</a><p class="col-lg-8 px-0">Платформа, где музыку создают, находят и слушают без рекламы между треками.</p>${soc}</div><div class="col-6 col-lg-3"><h6 class="mb-3 text-body-emphasis">Навигация</h6><ul class="list-unstyled mb-0">${flinks.map(l=>`<li class="mb-2"><a class="${lk}" href="${l[0]}">${l[1]}</a></li>`).join('')}</ul></div><div class="col-6 col-lg-4"><h6 class="mb-3 text-body-emphasis">Жанры</h6><ul class="list-unstyled mb-0">${['Lo-Fi','House','Хип-хоп','Synthwave'].map(g=>`<li class="mb-2"><a class="${lk}" href="catalog.html?q=${g}">${g}</a></li>`).join('')}</ul></div></div><hr class="my-4"><div class="small">© 2026 SoundWave. Все права защищены.</div></div></footer>`;
 document.getElementById('player').innerHTML=`<div class="container d-flex align-items-center gap-2 gap-md-3"><div class="rounded-2 border flex-shrink-0" id="pcv" style="width:48px;height:48px"></div><div class="overflow-hidden ptitle"><div class="fw-semibold text-truncate" id="pt">Выберите трек</div><div class="small text-body-secondary text-truncate" id="pa">SoundWave</div></div><button id="plike" class="btn btn-link like-txt fs-5 lh-1 flex-shrink-0" type="button" aria-label="В избранное" disabled><i class="bi bi-heart"></i></button><div class="d-flex align-items-center gap-1 gap-md-2 flex-shrink-0"><button id="pshuf" class="btn btn-link like-txt fs-5 lh-1 d-none d-sm-inline-flex" type="button" aria-label="Перемешать"><i class="bi bi-shuffle"></i></button><button id="pprev" class="btn btn-link link-body-emphasis p-0 border-0 fs-3 lh-1 d-none d-sm-inline-flex" type="button" aria-label="Предыдущий"><i class="bi bi-skip-start-fill"></i></button><button id="pbtn" class="btn btn-primary btn-circle rounded-circle fs-4" aria-label="Играть/пауза"><i class="bi bi-play-fill"></i></button><button id="pnext" class="btn btn-link link-body-emphasis p-0 border-0 fs-3 lh-1" type="button" aria-label="Следующий"><i class="bi bi-skip-end-fill"></i></button></div><div class="progress flex-grow-1" role="progressbar" style="height:6px;cursor:pointer"><div class="progress-bar" id="pb"></div></div><span class="small text-body-secondary d-none d-md-inline" id="ptm">0:00</span></div>`;
@@ -255,17 +263,18 @@ if(fl){
   document.getElementById('fplay').onclick=()=>{setShuf(false);const q=view.filter(playable);if(view.length)pick(q.length?q[0]:view[0])};
   document.getElementById('fshuf').onclick=()=>{setShuf(true);const q=view.filter(playable);if(q.length)pick(q[Math.random()*q.length|0]);else if(view.length)pick(view[0])};
   drawFav()}
-// ===== Страница исполнителя (artist.html?id=...) =====
+// ===== Страница исполнителя (artist.html?id=...) и ваш профиль (profile.html) =====
 const ap=document.getElementById('artist');
+const isMe=!!ap&&ap.hasAttribute('data-me');   // profile.html: показываем PROFILE вместо исполнителя
 if(ap){
   const id=new URLSearchParams(location.search).get('id')||'';
-  const A=ARTISTS[id];
+  const A=isMe?PROFILE:ARTISTS[id];
   if(!A){
     document.title='Исполнитель не найден — SoundWave';
     ap.innerHTML=`<div class="container py-5 text-center"><i class="bi bi-person-x display-3 text-body-secondary"></i><h1 class="h3 mt-3">Исполнитель не найден</h1><p class="text-body-secondary mb-4">Возможно, ссылка устарела.</p><a href="catalog.html" class="btn btn-primary px-4">Перейти в каталог</a></div>`;
   }else{
     document.title=A.name+' — SoundWave';
-    const ts=getArtistTracks(id);view=ts.map(t=>t.index);
+    const ts=isMe?TR.map((t,i)=>({...t,index:i})).filter(t=>t.a===A.name).sort((a,b)=>b.p-a.p):getArtistTracks(id);view=ts.map(t=>t.index);
     const hue=[...A.name].reduce((h,c)=>(h*31+c.charCodeAt(0))%360,7);
     const grad=`linear-gradient(135deg,hsl(${hue} 32% 30%),hsl(${(hue+30)%360} 28% 12%))`;
     // картинка кладётся поверх цветной заглушки; если файла нет — картинка удаляется, остаётся заглушка
@@ -273,11 +282,13 @@ if(ap){
     const stat=(label,val,idv)=>`<div><div class="small fw-semibold text-body-secondary">${label}</div><div class="fs-3 fw-bold text-nowrap"${idv?` id="${idv}"`:''}>${val}</div></div>`;
     const prow=(t,i)=>`<div class="prow card bg-body-tertiary mb-3 overflow-hidden" data-i="${i}"><div class="d-flex"><div class="ratio ratio-1x1 flex-shrink-0" style="width:132px"><div style="background:${cov(t)}"><button type="button" class="btn btn-primary btn-circle rounded-circle fs-4 play position-absolute top-50 start-50 translate-middle" aria-label="Играть"><i class="bi bi-play-fill"></i></button></div></div><div class="flex-grow-1 overflow-hidden p-3 d-flex flex-column"><div class="d-flex justify-content-between align-items-start gap-2"><div class="overflow-hidden"><div class="small text-body-secondary text-truncate">${t.a}</div><div class="fw-semibold text-truncate">${t.t}</div></div><span class="badge text-bg-secondary fw-normal text-nowrap"># ${t.g}</span></div><div class="wave d-flex align-items-center gap-1 my-auto">${wv()}</div><div class="d-flex justify-content-between align-items-center small text-body-secondary"><button type="button" class="btn btn-link like like-txt small" aria-label="В избранное"><i class="bi bi-heart"></i> <span class="lc">${fmtN(t.l)}</span></button><span><i class="bi bi-play-fill"></i> ${fmtN(t.p)}</span></div></div></div></div>`;
     ap.innerHTML=`<section class="position-relative overflow-hidden border-bottom" style="background:${grad}">${pic(A.banner,'')}<div class="container position-relative py-5"><div class="row align-items-end g-4 pt-md-5"><div class="col-12 col-md-auto"><div class="position-relative rounded-circle overflow-hidden border border-4 border-black border-opacity-50 d-flex align-items-center justify-content-center text-white fw-bold p-av" style="background:${grad}"><span class="display-1">${A.name.trim().charAt(0).toUpperCase()}</span>${pic(A.avatar,'')}</div></div><div class="col-12 col-md"><h1 class="display-6 fw-bold mb-2"><span class="d-inline-block bg-black bg-opacity-75 text-white px-2 py-1">${A.name}</span></h1>${A.location?`<div class="mb-2"><span class="d-inline-block bg-black bg-opacity-75 text-white-50 fw-semibold px-2 py-1">${A.location}</span></div>`:''}${A.badge?`<span class="badge text-bg-dark text-uppercase"><i class="bi bi-star-fill text-warning"></i> ${A.badge}</span>`:''}</div></div></div></section>
-<div class="container"><div class="d-flex flex-wrap justify-content-between align-items-center gap-3 border-bottom py-2"><ul class="nav nav-underline" role="tablist"><li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-pop" type="button" role="tab">Популярные треки</button></li><li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-alb" type="button" role="tab">Альбомы</button></li></ul><button id="afollow" type="button" class="btn px-4"></button></div>
-<div class="row g-4 py-4"><div class="col-lg-8"><div class="tab-content"><div class="tab-pane fade show active" id="tab-pop" role="tabpanel">${ts.length?ts.map(t=>prow(t,t.index)).join(''):'<p class="text-body-secondary py-4">У этого исполнителя пока нет треков.</p>'}</div><div class="tab-pane fade" id="tab-alb" role="tabpanel"><div class="text-center text-body-secondary py-5"><i class="bi bi-collection display-4"></i><p class="mt-3 mb-0">Альбомы появятся здесь</p></div></div></div></div><div class="col-lg-4"><div class="d-flex flex-wrap gap-4 mb-4">${stat('Подписчики','','afol')}${stat('Подписки',fmtN(A.following))}${stat('Треки',A.tracks!=null?A.tracks:ts.length)}</div>${A.bio?`<p class="mb-0">${A.bio}</p>`:''}</div></div></div>`;
+<div class="container"><div class="d-flex flex-wrap justify-content-between align-items-center gap-3 border-bottom py-2"><ul class="nav nav-underline" role="tablist"><li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-pop" type="button" role="tab">Популярные треки</button></li><li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-alb" type="button" role="tab">Альбомы</button></li></ul>${isMe?'':'<button id="afollow" type="button" class="btn px-4"></button>'}</div>
+<div class="row g-4 py-4"><div class="col-lg-8"><div class="tab-content"><div class="tab-pane fade show active" id="tab-pop" role="tabpanel">${ts.length?ts.map(t=>prow(t,t.index)).join(''):`<p class="text-body-secondary py-4">${isMe?'Здесь появятся ваши треки.':'У этого исполнителя пока нет треков.'}</p>`}</div><div class="tab-pane fade" id="tab-alb" role="tabpanel"><div class="text-center text-body-secondary py-5"><i class="bi bi-collection display-4"></i><p class="mt-3 mb-0">Альбомы появятся здесь</p></div></div></div></div><div class="col-lg-4"><div class="d-flex flex-wrap gap-4 mb-4">${stat('Подписчики',isMe?fmtN(A.followers):'','afol')}${stat('Подписки',fmtN(isMe&&A.following==null?subscriptions.length:(A.following||0)))}${stat('Треки',A.tracks!=null?A.tracks:ts.length)}</div>${A.bio?`<p class="mb-0">${A.bio}</p>`:''}</div></div></div>`;
     const fb=document.getElementById('afollow'),fc=document.getElementById('afol');
+    if(!isMe){
     const drawFollow=()=>{const sub=isSubscribed(id);fb.className='btn px-4 '+(sub?'btn-outline-secondary':'btn-primary');fb.setAttribute('aria-pressed',sub);fb.innerHTML=sub?'<i class="bi bi-check-lg"></i> Вы подписаны':'<i class="bi bi-person-plus-fill"></i> Подписаться';fc.textContent=fmtN(A.followers+(sub?1:0))};
     fb.onclick=()=>{toggleSubscription(id);drawFollow()};drawFollow();
+    }
     sync();
   }
 }
