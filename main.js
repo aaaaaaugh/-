@@ -345,3 +345,39 @@ setInterval(()=>{
   au.addEventListener('loadedmetadata',()=>{au.currentTime=st.t;if(st.on)au.play().catch(()=>{})},{once:true});
   sync();
 })();
+
+
+// ===== Окно «Загрузить трек» =====
+(function(){
+  document.body.insertAdjacentHTML('beforeend',`<div class="modal fade" id="uploadModal" tabindex="-1" aria-labelledby="uploadTitle" aria-hidden="true" style="--bs-modal-bg:var(--bs-tertiary-bg)"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="uploadTitle">Загрузить трек</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button></div><div class="modal-body"><form id="uploadForm" novalidate><div class="mb-3"><label for="upAudio" class="form-label">Загрузите аудио</label><input id="upAudio" type="file" class="form-control" accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg"></div><div class="mb-3"><label for="upCover" class="form-label">Загрузите обложку</label><input id="upCover" type="file" class="form-control" accept="image/*"><img id="upPrev" alt="" width="96" height="96" class="d-none rounded-2 border object-fit-cover mt-2"></div><div class="mb-3"><label for="upTitle" class="form-label">Название трека</label><input id="upTitle" type="text" class="form-control" autocomplete="off"></div><div class="mb-3"><label for="upAuthor" class="form-label">Автор</label><input id="upAuthor" type="text" class="form-control" autocomplete="off"></div><div><label for="upGenre" class="form-label">Жанр</label><input id="upGenre" type="text" class="form-control" autocomplete="off"></div></form><div id="upDone" class="text-center py-4 d-none"><i class="bi bi-check-circle-fill display-3 text-primary"></i><p class="fs-5 fw-semibold mt-3 mb-0">Запрос отправлен, ожидайте ответа от модерации</p></div></div><div class="modal-footer"><button type="button" id="upSubmit" class="btn btn-primary px-4" disabled>Загрузить</button><button type="button" id="upClose" class="btn btn-outline-secondary px-4 d-none" data-bs-dismiss="modal">Закрыть</button></div></div></div></div>`);
+
+  const $=id=>document.getElementById(id);
+  const form=$('uploadForm'),submit=$('upSubmit'),prev=$('upPrev');
+  // кнопка активна, только когда выбраны оба файла и заполнены все три поля
+  const ready=()=>$('upAudio').files.length>0&&$('upCover').files.length>0&&['upTitle','upAuthor','upGenre'].every(id=>$(id).value.trim()!=='');
+  const check=()=>{submit.disabled=!ready()};
+  form.addEventListener('input',check);
+  form.addEventListener('change',check);
+  $('upCover').addEventListener('change',e=>{
+    const file=e.target.files[0];
+    if(prev.src.startsWith('blob:'))URL.revokeObjectURL(prev.src);
+    if(file){prev.src=URL.createObjectURL(file);prev.classList.remove('d-none')}else{prev.removeAttribute('src');prev.classList.add('d-none')}
+  });
+  form.addEventListener('submit',e=>{e.preventDefault();submit.click()});   // Enter в поле = нажатие «Загрузить»
+  submit.addEventListener('click',()=>{
+    if(!ready())return;
+    form.classList.add('d-none');$('upDone').classList.remove('d-none');   // надпись вместо формы
+    submit.classList.add('d-none');$('upClose').classList.remove('d-none');
+  });
+  // при закрытии окно возвращается в исходное состояние
+  $('uploadModal').addEventListener('hidden.bs.modal',()=>{
+    form.reset();form.classList.remove('d-none');$('upDone').classList.add('d-none');
+    submit.classList.remove('d-none');$('upClose').classList.add('d-none');
+    if(prev.src.startsWith('blob:'))URL.revokeObjectURL(prev.src);
+    prev.removeAttribute('src');prev.classList.add('d-none');check();
+  });
+  // все кнопки «Загрузить трек» на сайте (шапка, главная) открывают это окно
+  document.querySelectorAll('a.btn-primary').forEach(a=>{
+    if(a.textContent.includes('Загрузить трек')){a.setAttribute('href','#');a.setAttribute('data-bs-toggle','modal');a.setAttribute('data-bs-target','#uploadModal')}
+  });
+})();
