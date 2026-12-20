@@ -123,3 +123,7 @@ h1,h2,h3,h4,.navbar-brand{letter-spacing:-.03em}
 .sub:hover .sub-act,.sub:focus-within .sub-act{transform:none}
 @media(hover:none){.sub-act{transform:none}}
 .sub-out{opacity:0;transform:scale(.9)}
+
+
+/* неактивная оранжевая кнопка (например, «Загрузить» в окне загрузки трека) */
+.btn-primary{--bs-btn-disabled-color:#fff;--bs-btn-disabled-bg:var(--bs-primary);--bs-btn-disabled-border-color:var(--bs-primary)}
