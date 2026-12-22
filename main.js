@@ -467,3 +467,116 @@ setInterval(()=>{
   document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('#pcv,#pt')){e.preventDefault();open()}});
   renderVol();sync();
 })();
+
+
+// ===== АЛЬБОМЫ =====
+// Альбом — набор треков одного исполнителя. Страница альбома открывается по ссылке album.html?id=<id>.
+// Чтобы добавить альбом, скопируйте блок {...}, вставьте через запятую и поменяйте поля:
+//   id          — латиницей, без пробелов (то же, что ключ перед двоеточием)
+//   title       — название альбома
+//   artist      — исполнитель; ДОЛЖЕН СОВПАДАТЬ с именем в ARTISTS и с полем a у его треков
+//   year        — год выхода
+//   type        — «Альбом», «EP» или «Сингл» (подпись над названием)
+//   cover       — обложка, файл в папке covers/ (нет файла — цветной фон)
+//   description — короткое описание (необязательно)
+//   tracks      — названия треков по порядку (поле t у трека); необязательно, если у треков указан album
+//
+// ДВА способа отнести трек к альбому (можно любой или оба сразу):
+//   1) в самом треке (в блоке REAL) допишите поле  album:"id-альбома"
+//   2) в альбоме перечислите названия треков в tracks:["Трек 1","Трек 2"] — порядок списка = порядок на странице
+const ALBUMS = {
+  "neon-nights": {
+    id: "neon-nights",
+    title: "Neon Nights",
+    artist: "Kira Volt",
+    year: 2025,
+    type: "Альбом",
+    cover: "covers/neon-nights.jpg",
+    description: "Ночной город, неон и синтезаторы.",
+    tracks: ["Neon Rain", "Sunset Drive"]
+  },
+
+  "sunday-tapes": {
+    id: "sunday-tapes",
+    title: "Sunday Tapes",
+    artist: "Cozy Beats",
+    year: 2024,
+    type: "EP",
+    cover: "covers/sunday-tapes.jpg",
+    description: "Спокойные lo-fi биты на воскресное утро.",
+    tracks: ["Lo-Fi Sunday", "Paper Moon"]
+  }
+};
+
+// ----- помощники -----
+const albumsOf=name=>Object.values(ALBUMS).filter(a=>a.artist===name).sort((a,b)=>(b.year||0)-(a.year||0));
+// индексы треков альбома: сначала по списку tracks, затем те, у кого указан album
+const albumTracks=al=>{
+  const byList=(al.tracks||[]).map(x=>TR.findIndex(t=>t.a===al.artist&&(t.t===x||t.id===x))).filter(i=>i>=0);
+  const byField=TR.map((_,i)=>i).filter(i=>TR[i].album===al.id&&!byList.includes(i));
+  return [...byList,...byField];
+};
+// альбом, к которому относится трек (или null)
+const albumOf=t=>{
+  if(t.album&&ALBUMS[t.album])return ALBUMS[t.album];
+  return Object.values(ALBUMS).find(al=>al.artist===t.a&&(al.tracks||[]).some(x=>x===t.t||x===t.id))||null;
+};
+const aHue=s=>[...String(s)].reduce((h,c)=>(h*31+c.charCodeAt(0))%360,7);
+// обложка альбома: картинка поверх цветной заглушки (нет файла — остаётся заглушка)
+const albumArt=al=>{const h=aHue(al.title);return `<div style="background:linear-gradient(135deg,hsl(${h} 32% 30%),hsl(${(h+30)%360} 28% 12%))"><span class="position-absolute top-50 start-50 translate-middle fs-1 text-white-50"><i class="bi bi-vinyl-fill"></i></span>${al.cover?`<img src="${al.cover}" alt="" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover" onerror="this.remove()">`:''}</div>`};
+const albumCard=al=>`<div class="col-6 col-md-4"><a href="album.html?id=${encodeURIComponent(al.id)}" class="card album-card bg-body-tertiary h-100 overflow-hidden text-decoration-none text-body"><div class="ratio ratio-1x1">${albumArt(al)}</div><div class="card-body"><div class="fw-semibold text-truncate">${al.title}</div><div class="small text-body-secondary">${[al.year,al.type||'Альбом'].filter(Boolean).join(' · ')}</div></div></a></div>`;
+
+// ----- вкладка «Альбомы» на странице исполнителя и в профиле -----
+(function(){
+  if(!document.getElementById('artist'))return;
+  const A=isMe?PROFILE:ARTISTS[new URLSearchParams(location.search).get('id')||''];
+  const pane=document.getElementById('tab-alb');
+  if(!A||!pane)return;
+  const list=albumsOf(A.name);
+  pane.innerHTML=list.length
+    ?`<div class="row g-3">${list.map(albumCard).join('')}</div>`
+    :`<div class="text-center text-body-secondary py-5"><i class="bi bi-collection display-4"></i><p class="mt-3 mb-0">${isMe?'У вас':'У этого исполнителя'} пока нет альбомов</p></div>`;
+  const tab=document.querySelector('[data-bs-target="#tab-alb"]');
+  if(tab&&list.length)tab.innerHTML='Альбомы <span class="badge text-bg-secondary rounded-pill fw-normal">'+list.length+'</span>';
+})();
+
+// ----- ссылка на альбом в окне «Сейчас играет» -----
+(function(){
+  const npA=document.getElementById('npArtist');
+  if(!npA)return;   // окно «Сейчас играет» не добавлено
+  npA.insertAdjacentHTML('afterend','<div class="text-truncate small mt-1" id="npAlbum"></div>');
+  const renderAlbum=()=>{
+    const t=cur>=0?TR[cur]:null,al=t?albumOf(t):null,el=document.getElementById('npAlbum');
+    el.innerHTML=al?`<i class="bi bi-collection me-1 text-body-secondary"></i><a href="album.html?id=${encodeURIComponent(al.id)}" class="album-link text-primary text-decoration-none">${al.title}</a>`:'';
+    // у трека нет своей обложки — показываем обложку его альбома
+    if(al&&al.cover&&!t.img){const bg=cov({...t,img:al.cover});document.getElementById('npCover').style.background=bg;document.getElementById('pcv').style.background=bg}
+  };
+  const baseSync=sync;
+  sync=function(){baseSync();renderAlbum()};
+  document.getElementById('npModal').addEventListener('show.bs.modal',renderAlbum);   // окно перерисовывается при открытии
+  renderAlbum();
+})();
+
+// ----- страница альбома (album.html?id=...) -----
+(function(){
+  const am=document.getElementById('album');
+  if(!am)return;
+  const al=ALBUMS[new URLSearchParams(location.search).get('id')||''];
+  if(!al){
+    document.title='Альбом не найден — SoundWave';
+    am.innerHTML=`<div class="container py-5 text-center"><i class="bi bi-collection display-3 text-body-secondary"></i><h1 class="h3 mt-3">Альбом не найден</h1><p class="text-body-secondary mb-4">Возможно, ссылка устарела.</p><a href="catalog.html" class="btn btn-primary px-4">Перейти в каталог</a></div>`;
+    return;
+  }
+  document.title=al.title+' — SoundWave';
+  const ix=albumTracks(al);view=ix;
+  const aid=getArtistId(al.artist);
+  const plr=(n,w)=>{const m=n%100,d=n%10;return n+' '+(m>10&&m<15?w[2]:d==1?w[0]:d>1&&d<5?w[1]:w[2])};
+  const arow=(i,n)=>{const t=TR[i];return `<div class="trow d-flex align-items-center gap-3 p-2 rounded-3" data-i="${i}" role="button" tabindex="0"><span class="text-body-secondary text-center flex-shrink-0" style="width:1.5rem">${n}</span><div class="flex-shrink-0 rounded-2 border" style="width:48px;height:48px;background:${cov({...t,img:t.img||al.cover})}"><span class="rov d-flex align-items-center justify-content-center w-100 h-100 rounded-2 text-white"><i class="bi bi-play-fill fs-4"></i></span></div><div class="flex-grow-1 overflow-hidden"><div class="trt fw-semibold text-truncate">${t.t}</div><div class="small text-body-secondary text-truncate">${t.a}</div></div><span class="small text-body-secondary d-none d-sm-inline"><i class="bi bi-play-fill"></i> ${fmtN(t.p||0)}</span><button type="button" class="btn btn-link like like-txt fs-5 lh-1 flex-shrink-0" aria-label="В избранное"><i class="bi bi-heart"></i></button></div>`};
+  am.innerHTML=`<section class="bg-body-tertiary border-bottom py-5"><div class="container"><div class="row align-items-center g-4 g-md-5"><div class="col-12 col-md-auto"><div class="ratio ratio-1x1 rounded-3 overflow-hidden shadow" style="width:220px;max-width:100%">${albumArt(al)}</div></div><div class="col-12 col-md"><div class="small text-uppercase text-body-secondary fw-semibold mb-1">${al.type||'Альбом'}</div><h1 class="display-5 fw-bold mb-2">${al.title}</h1><p class="fs-5 text-body-secondary mb-3">${aid?`<a href="artist.html?id=${encodeURIComponent(aid)}" class="link-body-emphasis link-underline-opacity-0 link-underline-opacity-100-hover">${al.artist}</a>`:al.artist}${al.year?' · '+al.year:''} · ${plr(ix.length,['трек','трека','треков'])}</p>${al.description?`<p class="mb-3">${al.description}</p>`:''}${ix.length?`<div class="d-flex flex-wrap gap-2"><button id="alPlay" type="button" class="btn btn-primary btn-lg px-4"><i class="bi bi-play-fill"></i> Слушать</button><button id="alShuf" type="button" class="btn btn-outline-secondary btn-lg px-4"><i class="bi bi-shuffle"></i> Перемешать</button></div>`:''}</div></div></div></section>
+<section class="py-4"><div class="container">${ix.length?ix.map((i,n)=>arow(i,n+1)).join(''):'<p class="text-body-secondary py-4 mb-0">Треки этого альбома появятся здесь.</p>'}</div></section>`;
+  if(ix.length){
+    document.getElementById('alPlay').onclick=()=>{setShuf(false);const q=ix.filter(playable);if(ix.length)pick(q.length?q[0]:ix[0])};
+    document.getElementById('alShuf').onclick=()=>{setShuf(true);const q=ix.filter(playable);if(q.length)pick(q[Math.random()*q.length|0]);else pick(ix[0])};
+  }
+  sync();
+})();
