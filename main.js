@@ -10,7 +10,7 @@
 const REAL=[
   {t:"Holy grail cavalli",a:"ARLEKIN 40000",g:"Хип-хоп",p:413,l:99,h:215,
    album:"neon-nights",
-   img:"covers/track1.png",src:"audio/track3.mp3"},
+   img:"covers/track3.png",src:"audio/track3.mp3"},
 
   
 ];
