@@ -381,3 +381,18 @@ setInterval(()=>{
     if(a.textContent.includes('Загрузить трек')){a.setAttribute('href','#');a.setAttribute('data-bs-toggle','modal');a.setAttribute('data-bs-target','#uploadModal')}
   });
 })();
+
+
+// ===== Чистка лайков и подписок, которых больше нет на сайте =====
+// Если переименовать трек или исполнителя, старые записи остаются в браузере: счётчики в меню
+// показывали «2», а списки были пустыми. Здесь такие записи удаляются при каждой загрузке страницы.
+(function(){
+  subscriptions=[...new Set(subscriptions)].filter(id=>ARTISTS[id]);saveSubscriptions();
+  likes=[...new Set(likes)].filter(id=>TR.some(t=>tid(t)===id));saveL();
+  syncSubs();sync();
+  // на странице профиля «Подписки» считаются при отрисовке — обновляем цифру
+  if(isMe&&PROFILE.following==null){
+    const lab=[...document.querySelectorAll('#artist .small.fw-semibold')].find(e=>e.textContent==='Подписки');
+    if(lab)lab.nextElementSibling.textContent=fmtN(subscriptions.length);
+  }
+})();
