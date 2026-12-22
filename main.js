@@ -22,7 +22,7 @@ const REAL=[
 
   {t:"HELL'S PARADISE",a:"ARLEKIN 40000",g:"Хип-хоп",p:7413,l:969,h:215,
    album:"HELL'S PARADISE 2 ",
-   img:"covers/track3.png",src:"audio/track6.mp3"},
+   img:"covers/track3.png",src:"audio/track6.mp3"}
 
   
 ];
