@@ -8,8 +8,11 @@
 //   src — путь к аудио (файл в папке audio/)
 //   h   — число 0–360, цвет-заглушка, пока обложка не загружена
 const REAL=[
-  {t:"Название вашего трека",a:"Имя артиста",g:"Электроника",p:0,l:0,h:210,
-   img:"covers/track1.jpg",src:"audio/track1.mp3"},
+  {t:"Holy grail cavalli",a:"ARLEKIN 40000",g:"Хип-хоп",p:413,l:99,h:215,
+   album:"neon-nights",
+   img:"covers/track1.png",src:"audio/track3.mp3"},
+
+  
 ];
 // Старые демо-треки без аудио. Когда загрузите все свои — удалите этот блок и строку ...DEMO ниже.
 const DEMO=[["Neon Rain","Kira Volt","Synthwave",340,12],["Полночь","Лёд и Пламя","Хип-хоп",280,9],["Deep Blue","Oceanic","House",510,21],["Остаться","Мира","Поп",720,34],["Last Train","Dusty Roads","Рок",190,7],["Lo-Fi Sunday","Cozy Beats","Lo-Fi",860,41],["Gravity","Nova Kane","Электроника",430,18],["Дым","Тень","Хип-хоп",260,11],["Sunset Drive","Kira Volt","Synthwave",390,16],["Ритм города","DJ Север","House",610,27],["Paper Moon","Cozy Beats","Lo-Fi",470,19],["Пульс","Нова","Электроника",330,13]].map((x,i)=>({t:x[0],a:x[1],g:x[2],p:x[3]*1000,l:x[4]*1000,h:(i*47+10)%360}));
@@ -30,6 +33,18 @@ const TR=[...REAL,...DEMO];
 //
 // Лайки и прослушивания у каждого трека задаются в самих треках: поля l (лайки) и p (прослушивания).
 const ARTISTS = {
+  "ARLEKIN 40000": {
+    id: "ARLEKIN 40000",
+    name: "ARLEKIN 40000",
+    location: "Москва, Россия",
+    badge: "ARTIST PRO +",
+    bio: " ",
+    avatar: "artists_pfp/artist1.png",
+    banner: "artists_pfp/artist_banner1.png",
+    followers: 37900,
+    following: 2
+  },
+  
   "kira-volt": {
     id: "kira-volt",
     name: "Kira Volt",
