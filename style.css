@@ -136,3 +136,9 @@ h1,h2,h3,h4,.navbar-brand{letter-spacing:-.03em}
 .np-range::-moz-range-thumb{background-color:var(--bs-primary)}
 .np-range::-moz-range-progress{background-color:var(--bs-primary);height:.5rem;border-radius:1rem}
 .np-range:focus::-webkit-slider-thumb{box-shadow:0 0 0 1px var(--bs-body-bg),0 0 0 .25rem rgba(var(--bs-primary-rgb),.25)}
+
+
+/* альбомы */
+.album-card{transition:.25s}
+.album-card:hover{--bs-card-border-color:var(--bs-primary);transform:translateY(-4px)}
+.album-link:hover{text-decoration:underline!important}
