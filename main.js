@@ -8,9 +8,21 @@
 //   src — путь к аудио (файл в папке audio/)
 //   h   — число 0–360, цвет-заглушка, пока обложка не загружена
 const REAL=[
-  {t:"HOLY GRAIL CAVALLI",a:"ARLEKIN 40000",g:"Хип-хоп",p:413,l:99,h:215,
+  {t:"HOLY GRAIL CAVALLI",a:"ARLEKIN 40000",g:"Хип-хоп",p:77674,l:77668,h:215,
    album:"HELL'S PARADISE 2 ",
    img:"covers/track3.png",src:"audio/track3.mp3"},
+
+  {t:"PHANTOM",a:"ARLEKIN 40000",g:"Хип-хоп",p:12035,l:767,h:215,
+   album:"HELL'S PARADISE 2 ",
+   img:"covers/track3.png",src:"audio/track4.mp3"},
+
+  {t:"VOGUE",a:"ARLEKIN 40000",g:"Хип-хоп",p:4663,l:949,h:215,
+   album:"HELL'S PARADISE 2 ",
+   img:"covers/track3.png",src:"audio/track5.mp3"},
+
+  {t:"HELL'S PARADISE",a:"ARLEKIN 40000",g:"Хип-хоп",p:7413,l:969,h:215,
+   album:"HELL'S PARADISE 2 ",
+   img:"covers/track3.png",src:"audio/track6.mp3"},
 
   
 ];
@@ -531,7 +543,7 @@ const ALBUMS = {
     type: "ALBUM",
     cover: "covers/track3.png",
     description: " ",
-    tracks: ["HOLY GRAIL CAVALLI"]
+    tracks: ["HOLY GRAIL CAVALLI, PHANTOM, VOGUE, HELL'S PARADISE"]
   }
 };
 
