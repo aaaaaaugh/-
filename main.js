@@ -12,17 +12,7 @@ const REAL=[
    album:"HELL'S PARADISE 2 ",
    img:"covers/track3.png",src:"audio/track3.mp3"},
 
-  {t:"PHANTOM",a:"ARLEKIN 40000",g:"Хип-хоп",p:12035,l:767,h:215,
-   album:"HELL'S PARADISE 2 ",
-   img:"covers/track3.png",src:"audio/track4.mp3"},
-
-  {t:"VOGUE",a:"ARLEKIN 40000",g:"Хип-хоп",p:4663,l:949,h:215,
-   album:"HELL'S PARADISE 2 ",
-   img:"covers/track3.png",src:"audio/track5.mp3"},
-
-  {t:"HELL'S PARADISE",a:"ARLEKIN 40000",g:"Хип-хоп",p:7413,l:969,h:215,
-   album:"HELL'S PARADISE 2 ",
-   img:"covers/track3.png",src:"audio/track6.mp3"}
+  
 
   
 ];
@@ -535,17 +525,6 @@ const ALBUMS = {
   
 };
 
- "HELL'S PARADISE 2 ": {
-    id: "HELL'S PARADISE 2 ",
-    title: "HELL'S PARADISE 2 ",
-    artist: "ARLEKIN 40000",
-    year: 2023,
-    type: "EP",
-    cover: "covers/sunday-tapes.jpg",
-    description: "yo",
-    tracks: ["HOLY GRAIL CAVALLI", "PHANTOM", "VOGUE", "HELL'S PARADISE"]
-  }
-};
 
 
 // ----- автоматическая сборка альбомов -----
