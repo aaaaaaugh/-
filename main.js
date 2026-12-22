@@ -11,7 +11,6 @@ const REAL=[
   {t:"HOLY GRAIL CAVALLI",a:"ARLEKIN 40000",g:"Хип-хоп",p:77674,l:77668,h:215,
    img:"covers/track1.png",src:"audio/track3.mp1"},
 
-  const REAL=[
   {t:"HOLY GRAIL CAVALLI",a:"ARLEKIN 40000",g:"Хип-хоп",p:77674,l:77668,h:215,
    img:"covers/track1.png",src:"audio/track1.mp1"}, 
 
