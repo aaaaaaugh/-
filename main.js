@@ -523,6 +523,41 @@ const ALBUMS = {
   }
 };
 
+ "HELL'S PARADISE 2 ": {
+    id: "HELL'S PARADISE 2 ",
+    title: "HELL'S PARADISE 2 ",
+    artist: "ARLEKIN 40000",
+    year: 2023,
+    type: "ALBUM",
+    cover: "covers/track3.png",
+    description: " ",
+    tracks: ["HOLY GRAIL CAVALLI"]
+  }
+};
+
+
+// ----- автоматическая сборка альбомов -----
+// 1) Имя исполнителя в альбоме приводится к имени из ARTISTS (регистр и пробелы не важны).
+Object.values(ALBUMS).forEach(a=>{
+  const A=Object.values(ARTISTS).find(x=>x.name.trim().toLowerCase()===String(a.artist).trim().toLowerCase());
+  if(A)a.artist=A.name;
+});
+// 2) В треке можно написать album:"id-альбома" ИЛИ просто album:"Название альбома".
+//    Если такого альбома нет в ALBUMS — он создаётся сам и сразу появляется у исполнителя этого трека.
+//    Чтобы добавить год, обложку, тип и описание, пропишите альбом в ALBUMS (название должно совпасть).
+const albumSlug=s=>String(s).toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/gi,'-').replace(/^-|-$/g,'')||'album';
+TR.forEach(t=>{
+  if(!t.album)return;
+  const key=String(t.album).trim();
+  if(Object.hasOwn(ALBUMS,key)){t.album=key;return}                                   // это id
+  const byTitle=Object.values(ALBUMS).find(a=>a.artist===t.a&&String(a.title).trim().toLowerCase()===key.toLowerCase());
+  if(byTitle){t.album=byTitle.id;return}                                               // это название описанного альбома
+  let id=albumSlug(key);
+  if(Object.hasOwn(ALBUMS,id)&&ALBUMS[id].artist!==t.a)id+='-'+albumSlug(t.a);         // id занят чужим альбомом
+  if(!Object.hasOwn(ALBUMS,id))ALBUMS[id]={id,title:key,artist:t.a,year:null,type:'Альбом',cover:'',description:'',tracks:[]};
+  t.album=id;
+});
+
 // ----- помощники -----
 const albumsOf=name=>Object.values(ALBUMS).filter(a=>a.artist===name).sort((a,b)=>(b.year||0)-(a.year||0));
 // индексы треков альбома: сначала по списку tracks, затем те, у кого указан album
