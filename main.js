@@ -532,7 +532,7 @@ const ALBUMS = {
     cover: "covers/sunday-tapes.jpg",
     description: "Спокойные lo-fi биты на воскресное утро.",
     tracks: ["Lo-Fi Sunday", "Paper Moon"]
-  }
+  
 };
 
  "HELL'S PARADISE 2 ": {
@@ -543,7 +543,7 @@ const ALBUMS = {
     type: "ALBUM",
     cover: "covers/track3.png",
     description: " ",
-    tracks: ["HOLY GRAIL CAVALLI, PHANTOM, VOGUE, HELL'S PARADISE"]
+    tracks: ["HOLY GRAIL CAVALLI", "PHANTOM", "VOGUE", "HELL'S PARADISE"]
   }
 };
 
