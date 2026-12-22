@@ -540,9 +540,9 @@ const ALBUMS = {
     title: "HELL'S PARADISE 2 ",
     artist: "ARLEKIN 40000",
     year: 2023,
-    type: "ALBUM",
-    cover: "covers/track3.png",
-    description: " ",
+    type: "EP",
+    cover: "covers/sunday-tapes.jpg",
+    description: "yo",
     tracks: ["HOLY GRAIL CAVALLI", "PHANTOM", "VOGUE", "HELL'S PARADISE"]
   }
 };
