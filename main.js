@@ -43,16 +43,16 @@ const TR=[...REAL,...DEMO];
 const ARTISTS = {
  
   
-  "kira-volt": {
-    id: "kira-volt",
-    name: "Kira Volt",
+  "ARLEKIN 40000": {
+    id: "ARLEKIN 40000",
+    name: "ARLEKIN 40000",
     location: "Москва, Россия",
     badge: "ARTIST PRO",
-    bio: "Электронная музыка и атмосферные биты.",
-    avatar: "artists_pfp/kira-volt.jpg",
-    banner: "artists_pfp/kira-volt-banner.jpg",
-    followers: 32900,
-    following: 0
+    bio: "Электронная музыка и русский треп",
+    avatar: "artists_pfp/artist1.png",
+    banner: "artists_pfp/banner1.png",
+    followers: 87553,
+    following: 2
   },
 
   "cozy-beats": {
