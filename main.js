@@ -16,6 +16,10 @@ const REAL=[
    album:"HELL'S PARADISE 2",
    img:"covers/track3.png",src:"audio/track3.mp3"}, 
 
+  {t:"PHANTOM",a:"ARLEKIN 40000",g:"Хип-хоп",p:77344,l:73458,h:215,
+   album:"HELL'S PARADISE 2",
+   img:"covers/track3.png",src:"audio/track4.mp3"},
+
   
 
   
@@ -506,7 +510,7 @@ const ALBUMS = {
     type: "Альбом",
     cover: "covers/track3.png",
     description: "русский треп",
-    tracks: ["HOLY GRAIL CAVALLI"]
+    tracks: ["HOLY GRAIL CAVALLI", "PHANTOM"]
   },
 
    "Playastation": {
