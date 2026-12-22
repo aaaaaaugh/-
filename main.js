@@ -11,6 +11,10 @@ const REAL=[
   {t:"Cubecombo",a:"CODE10",g:"Хип-хоп",p:74574,l:73448,h:230,
    album:"Playastation",
    img:"covers/track2.png",src:"audio/track2.mp3"},
+  
+  {t:"Glattstyle 1",a:"CODE10",g:"Реп",p:72344,l:63458,h:215,
+   album:"GLATT",
+   img:"covers/glattstyle1.jpeg",src:"audio/glattstyle1.mp3"},
 
   {t:"HOLY GRAIL CAVALLI",a:"ARLEKIN 40000",g:"Хип-хоп",p:77674,l:77668,h:215,
    album:"HELL'S PARADISE 2",
@@ -522,6 +526,17 @@ const ALBUMS = {
     cover: "covers/track2.png",
     description: "Игроки на свободе",
     tracks: ["Cubecombo"]
+  },
+
+  "GLATT": {
+    id: "GLATT",
+    title: "GLATT",
+    artist: "CODE10",
+    year: 2024,
+    type: "Альбом",
+    cover: "covers/glattstyle1.jpeg",
+    description: "Лирика",
+    tracks: ["Glattstyle 1"]
   },
   
   "neon-nights": {
