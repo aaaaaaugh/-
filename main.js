@@ -8,8 +8,8 @@
 //   src — путь к аудио (файл в папке audio/)
 //   h   — число 0–360, цвет-заглушка, пока обложка не загружена
 const REAL=[
-  {t:"Holy grail cavalli",a:"ARLEKIN 40000",g:"Хип-хоп",p:413,l:99,h:215,
-   album:"neon-nights",
+  {t:"HOLY GRAIL CAVALLI",a:"ARLEKIN 40000",g:"Хип-хоп",p:413,l:99,h:215,
+   album:"HELL'S PARADISE 2 ",
    img:"covers/track3.png",src:"audio/track3.mp3"},
 
   
