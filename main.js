@@ -40,7 +40,7 @@ const ARTISTS = {
     badge: "ARTIST PRO +",
     bio: " ",
     avatar: "artists_pfp/artist1.png",
-    banner: "artists_pfp/artist_banner1.png",
+    banner: "artists_pfp/banner1.png",
     followers: 37900,
     following: 2
   },
