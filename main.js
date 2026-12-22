@@ -396,3 +396,74 @@ setInterval(()=>{
     if(lab)lab.nextElementSibling.textContent=fmtN(subscriptions.length);
   }
 })();
+
+
+// ===== Окно «Сейчас играет» (открывается по клику на обложку или название в плеере) =====
+(function(){
+  document.body.insertAdjacentHTML('beforeend',`<div class="modal fade" id="npModal" tabindex="-1" aria-label="Сейчас играет" aria-hidden="true" style="--bs-modal-bg:var(--bs-tertiary-bg)"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header border-0 pb-0"><h2 class="modal-title fs-6 text-uppercase text-body-secondary">Сейчас играет</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button></div><div class="modal-body pt-3"><div class="ratio ratio-1x1 mx-auto rounded-3 overflow-hidden mb-4" style="max-width:320px"><div id="npCover"></div></div><div class="d-flex align-items-start gap-3 mb-2"><div class="flex-grow-1 overflow-hidden"><h3 class="h4 mb-1 text-truncate" id="npTitle"></h3><div class="text-truncate" id="npArtist"></div></div><button id="npLike" type="button" class="btn btn-link p-0 fs-3 lh-1 text-decoration-none text-body-secondary" aria-label="В избранное"><i class="bi bi-heart"></i></button></div><div class="d-flex align-items-center gap-3 small text-body-secondary mb-3"><span class="badge text-bg-secondary fw-normal" id="npGenre"></span><span id="npPlays"></span><span id="npLikes"></span></div><div id="npNote" class="small text-body-secondary mb-2 d-none">Аудио для этого трека пока недоступно</div><input id="npSeek" type="range" class="form-range np-range" min="0" max="1000" value="0" aria-label="Перемотка"><div class="d-flex justify-content-between small text-body-secondary mb-3"><span id="npCur">0:00</span><span id="npDur">0:00</span></div><div class="d-flex justify-content-center align-items-center gap-4 mb-4"><button id="npShuf" type="button" class="btn btn-link p-0 fs-5 lh-1 text-decoration-none text-body-secondary" aria-label="Перемешать"><i class="bi bi-shuffle"></i></button><button id="npPrev" type="button" class="btn btn-link link-body-emphasis p-0 fs-2 lh-1 text-decoration-none" aria-label="Предыдущий"><i class="bi bi-skip-start-fill"></i></button><button id="npPlay" type="button" class="btn btn-primary btn-circle rounded-circle fs-3" style="width:3.5rem;height:3.5rem" aria-label="Играть/пауза"><i class="bi bi-play-fill"></i></button><button id="npNext" type="button" class="btn btn-link link-body-emphasis p-0 fs-2 lh-1 text-decoration-none" aria-label="Следующий"><i class="bi bi-skip-end-fill"></i></button><span style="width:1.25rem"></span></div><div class="d-flex align-items-center gap-2"><button id="npMute" type="button" class="btn btn-link link-body-emphasis p-0 fs-4 lh-1 text-decoration-none" aria-label="Выключить звук"><i class="bi bi-volume-up-fill"></i></button><input id="npVol" type="range" class="form-range np-range" min="0" max="100" value="100" aria-label="Громкость"></div></div></div></div></div>`);
+
+  const $=id=>document.getElementById(id);
+  const m=$('npModal'),seek=$('npSeek'),vol=$('npVol');
+  let drag=false;
+  const fill=(el,p)=>el.style.setProperty('--v',p+'%');
+
+  // громкость запоминается между визитами
+  try{const v=parseFloat(localStorage.getItem('sw_vol'));if(v>=0&&v<=1)au.volume=v}catch(e){}
+
+  function renderTime(){
+    const d=au.duration;
+    $('npCur').textContent=tm(au.currentTime);$('npDur').textContent=tm(d);
+    if(!drag){const p=d&&isFinite(d)?au.currentTime/d*100:0;seek.value=p*10;fill(seek,p)}
+  }
+  function renderVol(){
+    const v=au.muted?0:au.volume;
+    vol.value=Math.round(v*100);fill(vol,v*100);
+    $('npMute').innerHTML='<i class="bi '+(v===0?'bi-volume-mute-fill':v<.5?'bi-volume-down-fill':'bi-volume-up-fill')+'"></i>';
+    $('npMute').setAttribute('aria-label',v===0?'Включить звук':'Выключить звук');
+  }
+  function renderNP(){
+    if(cur<0)return;
+    const t=TR[cur],L=isL(cur);
+    $('npCover').style.background=cov(t);
+    $('npTitle').textContent=t.t;$('npArtist').innerHTML=aLink(t.a);
+    $('npGenre').textContent=t.g;
+    $('npPlays').innerHTML='<i class="bi bi-play-fill"></i> '+fmtN(t.p||0);
+    $('npLikes').innerHTML='<i class="bi bi-heart-fill"></i> '+fmtN((t.l||0)+(L?1:0));
+    const lb=$('npLike');
+    lb.innerHTML='<i class="bi '+(L?'bi-heart-fill':'bi-heart')+'"></i>';
+    lb.classList.toggle('text-primary',L);lb.classList.toggle('text-body-secondary',!L);
+    lb.setAttribute('aria-pressed',L);lb.setAttribute('aria-label',L?'Убрать из избранного':'В избранное');
+    $('npPlay').innerHTML='<i class="bi '+(on?'bi-pause-fill':'bi-play-fill')+'"></i>';
+    $('npShuf').classList.toggle('text-primary',shuf);$('npShuf').classList.toggle('text-body-secondary',!shuf);
+    $('npNote').classList.toggle('d-none',!!t.src);seek.disabled=!t.src;
+    renderTime();renderVol();
+  }
+
+  // перерисовываем окно при любом изменении состояния плеера (смена трека, пауза, лайк)
+  const baseSync=sync;
+  sync=function(){baseSync();renderNP();$('pcv').style.cursor=cur>=0?'pointer':''};
+
+  ['timeupdate','loadedmetadata','durationchange','seeked'].forEach(ev=>au.addEventListener(ev,renderTime));
+  au.addEventListener('volumechange',()=>{renderVol();try{localStorage.setItem('sw_vol',au.volume)}catch(e){}});
+
+  // перемотка и громкость
+  seek.addEventListener('pointerdown',()=>{drag=true});
+  addEventListener('pointerup',()=>{drag=false});
+  seek.addEventListener('input',()=>{const d=au.duration;fill(seek,seek.value/10);if(d&&isFinite(d))au.currentTime=seek.value/1000*d});
+  vol.addEventListener('input',()=>{au.muted=false;au.volume=vol.value/100});
+  $('npMute').onclick=()=>{if(au.volume===0){au.volume=.5;au.muted=false}else au.muted=!au.muted};
+
+  // кнопки управления
+  $('npLike').onclick=()=>{if(cur>=0)toggleLike(cur)};
+  $('npPlay').onclick=()=>{if(cur>=0)pick(cur)};
+  $('npNext').onclick=()=>step(1);
+  $('npPrev').onclick=()=>{if(au.currentTime>3)au.currentTime=0;else step(-1)};
+  $('npShuf').onclick=()=>{setShuf(!shuf);renderNP()};
+
+  // открытие по клику на обложку или название в нижнем плеере
+  const open=()=>{if(cur<0)return;renderNP();bootstrap.Modal.getOrCreateInstance(m).show()};
+  ['pcv','pt'].forEach(id=>{const el=$(id);el.setAttribute('role','button');el.setAttribute('tabindex','0');el.title='Открыть карточку трека';el.style.cursor='pointer'});
+  document.addEventListener('click',e=>{if(e.target.closest('#pcv,#pt'))open()});
+  document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('#pcv,#pt')){e.preventDefault();open()}});
+  renderVol();sync();
+})();
