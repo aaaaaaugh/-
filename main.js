@@ -9,10 +9,10 @@
 //   h   — число 0–360, цвет-заглушка, пока обложка не загружена
 const REAL=[
   {t:"HOLY GRAIL CAVALLI",a:"ARLEKIN 40000",g:"Хип-хоп",p:77674,l:77668,h:215,
-   img:"covers/track1.png",src:"audio/track3.mp1"},
+   img:"covers/track1.png",src:"audio/track3.mp3"},
 
   {t:"HOLY GRAIL CAVALLI",a:"ARLEKIN 40000",g:"Хип-хоп",p:77674,l:77668,h:215,
-   img:"covers/track1.png",src:"audio/track1.mp1"}, 
+   img:"covers/track1.png",src:"audio/track1.mp3"}, 
 
   
 
@@ -516,6 +516,8 @@ const ALBUMS = {
     cover: "covers/sunday-tapes.jpg",
     description: "Спокойные lo-fi биты на воскресное утро.",
     tracks: ["Lo-Fi Sunday", "Paper Moon"]
+    }
+  };
   
 }
 
