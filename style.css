@@ -127,3 +127,12 @@ h1,h2,h3,h4,.navbar-brand{letter-spacing:-.03em}
 
 /* неактивная оранжевая кнопка (например, «Загрузить» в окне загрузки трека) */
 .btn-primary{--bs-btn-disabled-color:#fff;--bs-btn-disabled-bg:var(--bs-primary);--bs-btn-disabled-border-color:var(--bs-primary)}
+
+
+/* окно «Сейчас играет»: ползунки перемотки и громкости в цвет сайта */
+.np-range{--v:0%}
+.np-range::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--bs-primary) var(--v),var(--bs-secondary-bg) var(--v))}
+.np-range::-webkit-slider-thumb{background-color:var(--bs-primary)}
+.np-range::-moz-range-thumb{background-color:var(--bs-primary)}
+.np-range::-moz-range-progress{background-color:var(--bs-primary);height:.5rem;border-radius:1rem}
+.np-range:focus::-webkit-slider-thumb{box-shadow:0 0 0 1px var(--bs-body-bg),0 0 0 .25rem rgba(var(--bs-primary-rgb),.25)}
