@@ -9,8 +9,7 @@
 //   h   — число 0–360, цвет-заглушка, пока обложка не загружена
 const REAL=[
   {t:"HOLY GRAIL CAVALLI",a:"ARLEKIN 40000",g:"Хип-хоп",p:77674,l:77668,h:215,
-   album:"HELL'S PARADISE 2 ",
-   img:"covers/track3.png",src:"audio/track3.mp3"},
+   img:"covers/track1.png",src:"audio/track3.mp1"},
 
   
 
@@ -35,17 +34,7 @@ const TR=[...REAL,...DEMO];
 //
 // Лайки и прослушивания у каждого трека задаются в самих треках: поля l (лайки) и p (прослушивания).
 const ARTISTS = {
-  "ARLEKIN 40000": {
-    id: "ARLEKIN 40000",
-    name: "ARLEKIN 40000",
-    location: "Москва, Россия",
-    badge: "ARTIST PRO +",
-    bio: " ",
-    avatar: "artists_pfp/artist1.png",
-    banner: "artists_pfp/banner1.png",
-    followers: 37900,
-    following: 2
-  },
+ 
   
   "kira-volt": {
     id: "kira-volt",
