@@ -517,7 +517,7 @@ const ALBUMS = {
     description: "Спокойные lo-fi биты на воскресное утро.",
     tracks: ["Lo-Fi Sunday", "Paper Moon"]
   
-};
+}
 
 
 
