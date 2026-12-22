@@ -508,6 +508,17 @@ const ALBUMS = {
     description: "русский треп",
     tracks: ["HOLY GRAIL CAVALLI"]
   },
+
+   "Playastation": {
+    id: "Playastation",
+    title: "Playastation",
+    artist: "CODE10",
+    year: 2019,
+    type: "Альбом",
+    cover: "covers/track2.png",
+    description: "Игроки на свободе",
+    tracks: ["Cubecombo"]
+  },
   
   "neon-nights": {
     id: "neon-nights",
