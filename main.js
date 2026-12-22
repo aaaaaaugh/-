@@ -9,9 +9,11 @@
 //   h   — число 0–360, цвет-заглушка, пока обложка не загружена
 const REAL=[
   {t:"Cubecombo",a:"CODE10",g:"Хип-хоп",p:74574,l:73448,h:230,
+   album:"Playastation",
    img:"covers/track2.png",src:"audio/track2.mp3"},
 
   {t:"HOLY GRAIL CAVALLI",a:"ARLEKIN 40000",g:"Хип-хоп",p:77674,l:77668,h:215,
+   album:"HELL'S PARADISE 2",
    img:"covers/track3.png",src:"audio/track3.mp3"}, 
 
   
@@ -496,6 +498,17 @@ setInterval(()=>{
 //   1) в самом треке (в блоке REAL) допишите поле  album:"id-альбома"
 //   2) в альбоме перечислите названия треков в tracks:["Трек 1","Трек 2"] — порядок списка = порядок на странице
 const ALBUMS = {
+  "HELL'S PARADISE 2": {
+    id: "HELL'S PARADISE 2",
+    title: "HELL'S PARADISE 2",
+    artist: "ARLEKIN 40000",
+    year: 2023,
+    type: "Альбом",
+    cover: "covers/track3.png",
+    description: "русский треп",
+    tracks: ["HOLY GRAIL CAVALLI"]
+  },
+  
   "neon-nights": {
     id: "neon-nights",
     title: "Neon Nights",
